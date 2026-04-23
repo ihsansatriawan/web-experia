@@ -1,22 +1,80 @@
 :root {
-  --blue: #2F80ED;
-  --blue-deep: #1F6FD1;
-  --blue-light: #EBF3FE;
-  --blue-mid: #BFDBFE;
-  --orange: #F2994A;
-  --yellow: #F2C94C;
-  --white: #FFFFFF;
-  --grey-light: #F5F7FA;
-  --grey-text: #6B7280;
-  --text-dark: #111827;
-  --text-mid: #374151;
-  --r-sm: 12px;
-  --r-md: 20px;
-  --r-lg: 32px;
-  --r-xl: 48px;
-  --sh-sm: 0 2px 12px rgba(47, 128, 237, .10);
-  --sh-md: 0 8px 32px rgba(47, 128, 237, .15);
-  --sh-lg: 0 16px 48px rgba(47, 128, 237, .20);
+  /* Surfaces */
+  --bg:             #FFF7ED;
+  --surface:        #FFFFFF;
+  --surface-2:      #FFF1DC;
+  --ink:            #0F172A;
+  --ink-2:          #44403C;
+  --muted:          #78716C;
+  --border:         #FED7AA;
+  --border-strong:  #FDBA74;
+
+  /* Brand */
+  --primary:        #F97316;
+  --primary-deep:   #EA580C;
+  --primary-soft:   #FFEDD5;
+
+  --accent:         #2563EB;
+  --accent-deep:    #1D4ED8;
+  --accent-soft:    #DBEAFE;
+
+  /* Pastel tile tints */
+  --mint:           #86EFAC;
+  --mint-soft:      #DCFCE7;
+  --yellow-soft:    #FEF3C7;
+  --lilac-soft:     #EDE9FE;
+
+  --ink-invert:     #FAFAF9;
+  --dark:           #0F172A;
+
+  /* Radii */
+  --r-sm: 14px;
+  --r-md: 22px;
+  --r-lg: 28px;
+  --r-xl: 36px;
+
+  /* Claymorphism shadow stacks */
+  --sh-clay:
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    inset 0 -4px 0 rgba(234, 88, 12, .06),
+    0 8px 24px rgba(249, 115, 22, .14),
+    0 2px 0 rgba(15, 23, 42, .04);
+
+  --sh-clay-lift:
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    inset 0 -4px 0 rgba(234, 88, 12, .08),
+    0 16px 40px rgba(249, 115, 22, .22),
+    0 4px 0 rgba(15, 23, 42, .05);
+
+  --sh-clay-press:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    inset 0 -2px 0 rgba(234, 88, 12, .04),
+    0 2px 8px rgba(249, 115, 22, .10);
+
+  --sh-clay-blue:
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    inset 0 -4px 0 rgba(29, 78, 216, .06),
+    0 8px 24px rgba(37, 99, 235, .14),
+    0 2px 0 rgba(15, 23, 42, .04);
+
+  --sh-clay-blue-lift:
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    inset 0 -4px 0 rgba(29, 78, 216, .08),
+    0 16px 40px rgba(37, 99, 235, .22),
+    0 4px 0 rgba(15, 23, 42, .05);
+
+  --sh-clay-dark:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    inset 0 -4px 0 rgba(0, 0, 0, .22),
+    0 12px 32px rgba(0, 0, 0, .3);
+
+  --sh-clay-soft:
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    inset 0 -3px 0 rgba(15, 23, 42, .04),
+    0 4px 14px rgba(15, 23, 42, .06);
+
+  /* Springy clay motion */
+  --ease-clay: cubic-bezier(.34, 1.56, .64, 1);
 }
 
 *,
@@ -32,10 +90,11 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text-dark);
-  background: var(--white);
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
@@ -49,17 +108,19 @@ a {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Poppins', sans-serif;
-  line-height: 1.2;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: var(--ink);
 }
 
-h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; }
-h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
-h3 { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 3.8rem); font-weight: 800; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; }
+h3 { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 700; }
 
 p {
-  line-height: 1.75;
-  color: var(--text-mid);
+  line-height: 1.7;
+  color: var(--ink-2);
 }
 
 section {
@@ -72,11 +133,13 @@ section {
   padding: 0 28px;
 }
 
-/* Global scroll-reveal classes — applied as string classNames by <Reveal> */
+/* Scroll-reveal — applied as strings by <Reveal> */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity .65s ease, transform .65s ease;
+  transition:
+    opacity .6s var(--ease-clay),
+    transform .6s var(--ease-clay);
 }
 
 .reveal.vis {
@@ -89,8 +152,18 @@ section {
 .d3 { transition-delay: .24s; }
 .d4 { transition-delay: .32s; }
 
-/* Global responsive adjustments (section-level padding, h1/h2 size).
-   Section-specific responsive rules live in each section's module. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.vis {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media (max-width: 900px) {
   section {
     padding: 72px 0;
@@ -105,15 +178,15 @@ section {
     padding: 56px 0;
   }
   h1 {
-    font-size: 2rem;
+    font-size: 2.1rem;
   }
   h2 {
-    font-size: 1.6rem;
+    font-size: 1.7rem;
   }
 }
 
 @media (max-width: 380px) {
   h1 {
-    font-size: 1.75rem;
+    font-size: 1.85rem;
   }
 }

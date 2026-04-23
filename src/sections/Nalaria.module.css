@@ -1,96 +1,115 @@
 .nalaria {
-  background: var(--white);
+  background: var(--bg);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 88px;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 72px;
   align-items: center;
 }
 
+.intro {
+  margin-bottom: 12px;
+}
+
 .introItalic {
-  font-size: .85rem;
-  color: var(--grey-text);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .9rem;
+  color: var(--muted);
   font-style: italic;
 }
 
+/* 2×2 clay pillar tiles, each with a distinct pastel tint */
 .pillars {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 28px;
+  gap: 16px;
+  margin-top: 32px;
 }
 
 .card {
-  background: var(--blue-light);
+  --tint: var(--primary-soft);
+  background: var(--tint);
   border-radius: var(--r-md);
-  padding: 20px;
-  transition: transform .2s, box-shadow .2s;
+  padding: 22px;
+  box-shadow: var(--sh-clay-soft);
+  transition: transform .22s var(--ease-clay), box-shadow .22s var(--ease-clay);
 }
+
+.pillars > *:nth-child(1) .card { --tint: var(--yellow-soft); }
+.pillars > *:nth-child(2) .card { --tint: var(--primary-soft); }
+.pillars > *:nth-child(3) .card { --tint: var(--lilac-soft); }
+.pillars > *:nth-child(4) .card { --tint: var(--mint-soft); }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--sh-md);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 -3px 0 rgba(15, 23, 42, .06),
+    0 12px 28px rgba(15, 23, 42, .10);
 }
 
 .icon {
-  font-size: 1.5rem;
-  margin-bottom: 8px;
+  font-size: 1.75rem;
+  margin-bottom: 10px;
+  line-height: 1;
 }
 
 .title {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: .88rem;
-  color: var(--blue-deep);
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
   margin-bottom: 4px;
 }
 
 .desc {
-  font-size: .8rem;
-  color: var(--grey-text);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .82rem;
+  color: var(--ink-2);
   line-height: 1.55;
 }
 
+/* Blue-clay quote tile */
 .quote {
-  background: linear-gradient(145deg, var(--blue-light), var(--blue-mid));
+  background: var(--accent-soft);
   border-radius: var(--r-xl);
-  padding: 52px 44px;
+  padding: 56px 44px;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--sh-clay-blue);
 }
 
 .quote::before {
   content: "\201C";
   position: absolute;
-  top: -20px;
+  top: -32px;
   left: 20px;
-  font-size: 12rem;
-  color: var(--blue);
-  opacity: .08;
-  font-family: Georgia, serif;
+  font-size: 13rem;
+  color: var(--primary-soft);
+  font-family: 'Baloo 2', Georgia, serif;
+  font-weight: 800;
   line-height: 1;
+  pointer-events: none;
 }
 
 .qText {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.6rem;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.65rem;
   font-weight: 700;
-  color: var(--blue-deep);
-  line-height: 1.4;
+  color: var(--ink);
+  line-height: 1.35;
   position: relative;
 }
 
 .qSub {
-  font-size: .82rem;
-  color: var(--blue);
-  font-weight: 500;
-  margin-top: 16px;
-}
-
-.intro {
-  margin-bottom: 10px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .85rem;
+  color: var(--accent-deep);
+  font-weight: 700;
+  margin-top: 18px;
+  position: relative;
 }
 
 @media (max-width: 900px) {
@@ -99,10 +118,10 @@
     gap: 48px;
   }
   .quote {
-    padding: 36px 32px;
+    padding: 40px 28px;
   }
   .qText {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
 }
 

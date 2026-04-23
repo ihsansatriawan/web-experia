@@ -1,10 +1,10 @@
 .how {
-  background: white;
+  background: var(--surface);
 }
 
 .head {
   text-align: center;
-  max-width: 560px;
+  max-width: 580px;
   margin: 0 auto 56px;
 }
 
@@ -16,11 +16,12 @@
 .line {
   position: absolute;
   top: 40px;
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: linear-gradient(to right, var(--blue-light), var(--blue), var(--orange));
+  left: 12%;
+  right: 12%;
+  height: 0;
+  border-top: 3px dashed var(--border-strong);
   z-index: 0;
+  opacity: .7;
 }
 
 .grid {
@@ -35,44 +36,78 @@
   text-align: center;
 }
 
+/* Chunky clay step bubble */
 .bubble {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--accent-soft);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 20px;
-  box-shadow: 0 4px 20px rgba(47, 128, 237, .35);
+  margin: 0 auto 22px;
+  box-shadow: var(--sh-clay-blue);
+  transition: transform .22s var(--ease-clay);
+}
+
+.step:hover .bubble {
+  transform: translateY(-4px) rotate(-3deg);
+}
+
+/* Per-step tints — cycle through clay colors
+   Targeting the Reveal wrapper's position, since each step is wrapped. */
+.grid > *:nth-child(1) .bubble {
+  background: var(--accent-soft);
+  box-shadow: var(--sh-clay-blue);
+}
+
+.grid > *:nth-child(2) .bubble {
+  background: var(--primary-soft);
+  box-shadow: var(--sh-clay);
+}
+
+.grid > *:nth-child(3) .bubble {
+  background: var(--mint-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    inset 0 -4px 0 rgba(16, 185, 129, .10),
+    0 8px 24px rgba(16, 185, 129, .18);
 }
 
 .step.last .bubble {
-  background: var(--orange);
-  box-shadow: 0 4px 20px rgba(242, 153, 74, .35);
+  background: var(--primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    inset 0 -4px 0 rgba(234, 88, 12, .28),
+    0 10px 28px rgba(249, 115, 22, .45);
 }
 
 .number {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Baloo 2', system-ui, sans-serif;
   font-weight: 800;
-  font-size: 1.5rem;
-  color: white;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+
+.step.last .number {
+  color: #1F0E05;
 }
 
 .icon {
   font-size: 1.4rem;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .step h3 {
-  font-size: .95rem;
+  font-size: 1rem;
   margin-bottom: 8px;
 }
 
 .step p {
-  font-size: .8rem;
-  color: var(--grey-text);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .85rem;
+  color: var(--ink-2);
   line-height: 1.6;
 }
 
@@ -89,38 +124,40 @@
 @media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
     max-width: 100%;
   }
   .step {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
     text-align: left;
-    padding: 20px;
-    background: var(--grey-light);
+    gap: 16px;
+    padding: 18px;
+    background: var(--bg);
     border-radius: var(--r-md);
-    border: none;
+    box-shadow: var(--sh-clay-soft);
   }
   .bubble {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     flex-shrink: 0;
-    margin: 0 0 12px 0;
-    box-shadow: none;
+    margin: 0;
   }
   .number {
-    font-size: 1rem;
+    font-size: 1.15rem;
   }
   .icon {
     display: none;
   }
+  .step > * {
+    align-self: center;
+  }
   .step h3 {
-    font-size: .92rem;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+    font-size: .98rem;
   }
   .step p {
-    font-size: .82rem;
-    line-height: 1.6;
+    font-size: .84rem;
   }
 }

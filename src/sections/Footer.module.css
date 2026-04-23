@@ -1,6 +1,17 @@
 .footer {
-  background: #0F172A;
-  padding: 60px 0 32px;
+  background: var(--dark);
+  padding: 72px 0 36px;
+  position: relative;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, .06);
 }
 
 .grid {
@@ -11,36 +22,42 @@
 }
 
 .brand {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.35rem;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.5rem;
   font-weight: 800;
-  color: white;
+  color: var(--ink-invert);
+  line-height: 1;
 }
 
 .brand span {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .by {
-  font-size: .6rem;
-  letter-spacing: .1em;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, .35);
-  margin-bottom: 12px;
+  color: rgba(255, 255, 255, .38);
+  margin-top: 6px;
+  margin-bottom: 14px;
 }
 
 .desc {
-  font-size: .8rem;
-  color: rgba(255, 255, 255, .38);
-  line-height: 1.75;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .84rem;
+  color: rgba(255, 255, 255, .42);
+  line-height: 1.7;
+  max-width: 320px;
 }
 
 .heading {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: .83rem;
-  color: white;
-  margin-bottom: 14px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--ink-invert);
+  margin-bottom: 16px;
 }
 
 .links {
@@ -51,25 +68,29 @@
 }
 
 .links a {
-  font-size: .8rem;
-  color: rgba(255, 255, 255, .38);
-  transition: color .2s;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .42);
+  transition: color .2s ease;
 }
 
 .links a:hover {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .bot {
-  border-top: 1px solid rgba(255, 255, 255, .07);
-  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding-top: 28px;
   display: flex;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .copy {
-  font-size: .76rem;
-  color: rgba(255, 255, 255, .28);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .78rem;
+  color: rgba(255, 255, 255, .32);
 }
 
 @media (max-width: 900px) {
@@ -86,7 +107,7 @@
   }
   .bot {
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     text-align: center;
   }
 }

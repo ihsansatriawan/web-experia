@@ -3,47 +3,92 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
-  border-radius: 100px;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: .9rem;
+  padding: 14px 26px;
+  border-radius: var(--r-sm);
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: -.005em;
   text-align: center;
   cursor: pointer;
   border: none;
-  transition: transform .2s, box-shadow .2s;
+  transition:
+    transform .18s var(--ease-clay),
+    box-shadow .22s var(--ease-clay),
+    background .2s ease,
+    color .2s ease;
+  will-change: transform;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+.btn:active {
+  transform: translateY(1px) scale(.98);
 }
 
+/* Primary — orange clay */
 .primary {
-  background: var(--orange);
-  color: white;
-  box-shadow: 0 4px 20px rgba(242, 153, 74, .35);
+  background: var(--primary);
+  color: #1F0E05;
+  box-shadow: var(--sh-clay);
 }
 
 .primary:hover {
-  box-shadow: 0 8px 28px rgba(242, 153, 74, .45);
+  transform: translateY(-2px);
+  box-shadow: var(--sh-clay-lift);
+  background: var(--primary-deep);
 }
 
+.primary:active {
+  box-shadow: var(--sh-clay-press);
+}
+
+/* Ghost — adapts to ground via currentColor-style border */
 .ghost {
-  background: rgba(255, 255, 255, .12);
-  color: white;
-  border: 1.5px solid rgba(255, 255, 255, .35);
+  background: rgba(255, 255, 255, .14);
+  color: inherit;
+  border: 2px solid rgba(255, 255, 255, .28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 2px 8px rgba(0, 0, 0, .08);
 }
 
 .ghost:hover {
-  background: rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .22);
+  transform: translateY(-2px);
 }
 
+/* White — clay white surface, used on dark sections */
 .white {
-  background: white;
-  color: var(--blue-deep);
-  box-shadow: var(--sh-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--sh-clay-soft);
 }
 
 .white:hover {
-  box-shadow: var(--sh-lg);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 -3px 0 rgba(15, 23, 42, .06),
+    0 10px 26px rgba(15, 23, 42, .14);
+}
+
+/* Outline-orange — for CTA secondary on dark surfaces */
+.outline-orange {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.outline-orange:hover {
+  background: rgba(249, 115, 22, .12);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active {
+    transform: none;
+    transition: background .15s ease, color .15s ease;
+  }
 }
