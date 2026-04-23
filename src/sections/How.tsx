@@ -25,9 +25,9 @@ export default function How() {
               return (
                 <Reveal key={s.number} delay={(i + 1) as 1 | 2 | 3 | 4}>
                   <div className={`${styles.step} ${isLast ? styles.last : ''}`}>
-                    <div className={styles.bubble}>
-                      <span className={styles.number}>{s.number}</span>
-                    </div>
+                    <span className={styles.num}>
+                      {s.number.padStart(2, '0')}
+                    </span>
                     <span className={styles.icon}>{s.icon}</span>
                     <h3>{s.title}</h3>
                     <p>{s.desc}</p>

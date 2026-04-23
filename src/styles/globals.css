@@ -1,22 +1,45 @@
 :root {
-  --blue: #2F80ED;
-  --blue-deep: #1F6FD1;
-  --blue-light: #EBF3FE;
-  --blue-mid: #BFDBFE;
-  --orange: #F2994A;
-  --yellow: #F2C94C;
-  --white: #FFFFFF;
-  --grey-light: #F5F7FA;
-  --grey-text: #6B7280;
-  --text-dark: #111827;
-  --text-mid: #374151;
+  /* Surfaces */
+  --bg: #FFF7ED;
+  --surface: #FFFFFF;
+  --surface-2: #FAF5EE;
+  --dark: #0F172A;
+
+  /* Ink / text */
+  --ink: #0F172A;
+  --ink-2: #44403C;
+  --muted: #78716C;
+  --ink-invert: #FAFAF9;
+
+  /* Lines */
+  --border: #E7E5E4;
+  --border-dark: rgba(255, 255, 255, .10);
+
+  /* Brand */
+  --primary: #F97316;
+  --primary-deep: #EA580C;
+  --primary-soft: #FFEDD5;
+  --clay: #FED7AA;
+
+  /* Accent (trust / schools) */
+  --accent: #2563EB;
+  --accent-deep: #1D4ED8;
+  --accent-soft: #DBEAFE;
+
+  /* Positive */
+  --mint: #86EFAC;
+  --success: #10B981;
+
+  /* Radii */
   --r-sm: 12px;
   --r-md: 20px;
-  --r-lg: 32px;
-  --r-xl: 48px;
-  --sh-sm: 0 2px 12px rgba(47, 128, 237, .10);
-  --sh-md: 0 8px 32px rgba(47, 128, 237, .15);
-  --sh-lg: 0 16px 48px rgba(47, 128, 237, .20);
+  --r-lg: 28px;
+  --r-xl: 40px;
+
+  /* Shadows */
+  --sh-edit: 0 1px 2px rgba(15, 23, 42, .04), 0 2px 8px rgba(15, 23, 42, .04);
+  --sh-clay: 0 2px 0 rgba(15, 23, 42, .06), 0 10px 30px rgba(249, 115, 22, .12), inset 0 -4px 0 rgba(234, 88, 12, .08);
+  --sh-hover: 0 2px 4px rgba(15, 23, 42, .06), 0 20px 48px rgba(15, 23, 42, .10);
 }
 
 *,
@@ -32,10 +55,12 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text-dark);
-  background: var(--white);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 img {
@@ -49,34 +74,59 @@ a {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 144;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+h3 {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
-h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; }
-h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
-h3 { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; }
+h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
 
 p {
-  line-height: 1.75;
-  color: var(--text-mid);
+  line-height: 1.7;
+  color: var(--ink-2);
+  font-size: 1rem;
 }
 
 section {
-  padding: 100px 0;
+  padding: 112px 0;
 }
 
 .container {
-  max-width: 1160px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 32px;
 }
 
-/* Global scroll-reveal classes — applied as string classNames by <Reveal> */
+/* Scroll-reveal classes applied by <Reveal> */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .65s ease, transform .65s ease;
+  transform: translateY(24px);
+  transition: opacity .7s cubic-bezier(.2, .7, .3, 1), transform .7s cubic-bezier(.2, .7, .3, 1);
 }
 
 .reveal.vis {
@@ -89,31 +139,28 @@ section {
 .d3 { transition-delay: .24s; }
 .d4 { transition-delay: .32s; }
 
-/* Global responsive adjustments (section-level padding, h1/h2 size).
-   Section-specific responsive rules live in each section's module. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.vis {
+    transition: none;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media (max-width: 900px) {
   section {
-    padding: 72px 0;
+    padding: 80px 0;
   }
 }
 
 @media (max-width: 600px) {
   .container {
-    padding: 0 20px;
+    padding: 0 22px;
   }
   section {
-    padding: 56px 0;
-  }
-  h1 {
-    font-size: 2rem;
-  }
-  h2 {
-    font-size: 1.6rem;
-  }
-}
-
-@media (max-width: 380px) {
-  h1 {
-    font-size: 1.75rem;
+    padding: 64px 0;
   }
 }

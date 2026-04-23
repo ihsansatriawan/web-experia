@@ -31,12 +31,11 @@ export default function CTA() {
 
   return (
     <section id="cta" className={styles.cta}>
-      <div className={`${styles.blob} ${styles.cb1}`}></div>
-      <div className={`${styles.blob} ${styles.cb2}`}></div>
+      <div className={styles.glow}></div>
       <div className="container">
         <div className={styles.in}>
           <Reveal>
-            <SectionLabel color="var(--yellow)">Siap Berkolaborasi?</SectionLabel>
+            <SectionLabel color="var(--clay)">Siap Berkolaborasi?</SectionLabel>
           </Reveal>
           <Reveal>
             <h2>
@@ -53,7 +52,7 @@ export default function CTA() {
               <Button variant="primary" href="mailto:hello@nalaria.id">
                 Hubungi Tim Kami
               </Button>
-              <Button variant="white" href="#programs">
+              <Button variant="ghost" href="#programs">
                 Unduh Brosur Program
               </Button>
             </div>

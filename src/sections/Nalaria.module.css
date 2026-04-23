@@ -1,62 +1,71 @@
 .nalaria {
-  background: var(--white);
+  background: var(--surface);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 88px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 80px;
   align-items: center;
 }
 
 .introItalic {
-  font-size: .85rem;
-  color: var(--grey-text);
+  font-family: 'Fraunces', serif;
   font-style: italic;
+  font-size: .95rem;
+  color: var(--muted);
+  margin-top: 8px;
 }
 
 .pillars {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 36px;
 }
 
 .card {
-  background: var(--blue-light);
+  background: var(--primary-soft);
+  border: 1px solid transparent;
   border-radius: var(--r-md);
-  padding: 20px;
-  transition: transform .2s, box-shadow .2s;
+  padding: 22px 22px 24px;
+  transition: transform .22s cubic-bezier(.2, .7, .3, 1),
+              box-shadow .22s cubic-bezier(.2, .7, .3, 1),
+              border-color .18s ease;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--sh-md);
+  box-shadow: var(--sh-edit);
+  border-color: var(--clay);
 }
 
 .icon {
   font-size: 1.5rem;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .title {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 72;
   font-weight: 600;
-  font-size: .88rem;
-  color: var(--blue-deep);
+  font-size: 1rem;
+  color: var(--ink);
   margin-bottom: 4px;
+  letter-spacing: -0.01em;
 }
 
 .desc {
-  font-size: .8rem;
-  color: var(--grey-text);
-  line-height: 1.55;
+  font-size: .82rem;
+  color: var(--ink-2);
+  line-height: 1.6;
 }
 
 .quote {
-  background: linear-gradient(145deg, var(--blue-light), var(--blue-mid));
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--r-xl);
-  padding: 52px 44px;
+  padding: 56px 48px;
   position: relative;
   overflow: hidden;
 }
@@ -64,33 +73,39 @@
 .quote::before {
   content: "\201C";
   position: absolute;
-  top: -20px;
-  left: 20px;
-  font-size: 12rem;
-  color: var(--blue);
-  opacity: .08;
-  font-family: Georgia, serif;
+  top: -28px;
+  left: 24px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 13rem;
+  color: var(--primary-soft);
   line-height: 1;
+  pointer-events: none;
 }
 
 .qText {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--blue-deep);
-  line-height: 1.4;
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 144;
+  font-style: italic;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
   position: relative;
+  letter-spacing: -0.015em;
 }
 
 .qSub {
-  font-size: .82rem;
-  color: var(--blue);
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  color: var(--accent);
   font-weight: 500;
-  margin-top: 16px;
+  margin-top: 20px;
+  letter-spacing: .04em;
 }
 
 .intro {
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 @media (max-width: 900px) {
@@ -99,10 +114,10 @@
     gap: 48px;
   }
   .quote {
-    padding: 36px 32px;
+    padding: 40px 32px;
   }
   .qText {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
 }
 
