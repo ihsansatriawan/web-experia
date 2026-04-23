@@ -5,6 +5,7 @@ import Experia from './sections/Experia';
 import Problem from './sections/Problem';
 import Solution from './sections/Solution';
 import Programs from './sections/Programs';
+import How from './sections/How';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Problem />
         <Solution />
         <Programs />
+        <How />
       </main>
     </>
   );
