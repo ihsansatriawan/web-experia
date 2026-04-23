@@ -9,7 +9,7 @@ export default function Solution() {
       <div className="container">
         <div className={styles.head}>
           <Reveal>
-            <SectionLabel color="var(--yellow)">Solusi Experia</SectionLabel>
+            <SectionLabel color="var(--primary-soft)">Solusi Experia</SectionLabel>
           </Reveal>
           <Reveal>
             <h2>

@@ -1,11 +1,11 @@
 .programs {
-  background: var(--grey-light);
+  background: var(--bg);
 }
 
 .head {
   text-align: center;
-  max-width: 580px;
-  margin: 0 auto 52px;
+  max-width: 600px;
+  margin: 0 auto 56px;
 }
 
 .headIntro {
@@ -19,106 +19,130 @@
 }
 
 .card {
-  background: white;
+  --cap: var(--primary);
+  --cap-soft: var(--primary-soft);
+  background: var(--surface);
   border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: var(--sh-sm);
-  transition: transform .25s, box-shadow .25s;
+  box-shadow: var(--sh-clay-soft);
+  transition: transform .25s var(--ease-clay), box-shadow .25s var(--ease-clay);
   cursor: pointer;
+  position: relative;
 }
 
 .card:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--sh-lg);
+  transform: translateY(-8px);
+  box-shadow: var(--sh-clay-lift);
+}
+
+.card:active {
+  transform: translateY(-2px) scale(.99);
+  transition-duration: .1s;
+}
+
+/* Top clay cap bar — tinted per variant */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: var(--cap);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08);
 }
 
 .cardHead {
-  padding: 28px 24px 20px;
+  padding: 32px 24px 20px;
 }
 
 .badge {
-  display: inline-block;
-  padding: 4px 14px;
-  border-radius: 100px;
-  font-family: 'Poppins', sans-serif;
-  font-size: .7rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
   margin-bottom: 14px;
+  background: var(--cap-soft);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    inset 0 -1px 0 rgba(15, 23, 42, .04);
 }
 
 .card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 5px;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
 }
 
 .age {
-  font-size: .78rem;
-  color: var(--grey-text);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .82rem;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .thumb {
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  margin: 0 18px;
+  border-radius: var(--r-md);
+  position: relative;
 }
 
 .thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .35s;
+  transition: transform .4s var(--ease-clay);
 }
 
 .card:hover .thumb img {
-  transform: scale(1.07);
+  transform: scale(1.06);
 }
 
 .feats {
-  padding: 18px 24px 24px;
+  padding: 20px 24px 28px;
 }
 
 .feat {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: .8rem;
-  color: var(--text-mid);
-  padding: 3px 0;
+  gap: 10px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: .85rem;
+  color: var(--ink-2);
+  padding: 4px 0;
+  font-weight: 500;
 }
 
 .feat::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--cap);
   flex-shrink: 0;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .1);
 }
 
-.tk .badge {
-  background: #FEF3C7;
-  color: #92400E;
+/* Variant tints */
+.tk {
+  --cap: #F59E0B;
+  --cap-soft: var(--yellow-soft);
 }
 
-.tk .cardHead {
-  border-bottom: 3px solid var(--yellow);
+.sd1 {
+  --cap: var(--accent);
+  --cap-soft: var(--accent-soft);
 }
 
-.sd1 .badge {
-  background: #DBEAFE;
-  color: var(--blue-deep);
-}
-
-.sd1 .cardHead {
-  border-bottom: 3px solid var(--blue);
-}
-
-.sd4 .badge {
-  background: #FFEDD5;
-  color: #9A3412;
-}
-
-.sd4 .cardHead {
-  border-bottom: 3px solid var(--orange);
+.sd4 {
+  --cap: var(--primary);
+  --cap-soft: var(--primary-soft);
 }
 
 @media (max-width: 900px) {
