@@ -6,9 +6,6 @@ import Reveal from '../components/Reveal';
 export default function Hero() {
   return (
     <section id="hero" className={styles.hero}>
-      <div className={`${styles.blob} ${styles.hb1}`}></div>
-      <div className={`${styles.blob} ${styles.hb2}`}></div>
-      <div className={`${styles.blob} ${styles.hb3}`}></div>
       <div className="container">
         <div className={styles.grid}>
           <Reveal>
@@ -28,14 +25,14 @@ export default function Hero() {
                 <Button variant="primary" href="#cta">
                   Mulai Kolaborasi →
                 </Button>
-                <Button variant="ghost" href="#programs">
+                <Button variant="outline-orange" href="#programs">
                   Lihat Program
                 </Button>
               </div>
               <div className={styles.divider}></div>
               <div className={styles.stats}>
                 {heroStats.map((s) => (
-                  <div key={s.label}>
+                  <div key={s.label} className={styles.stat}>
                     <div className={styles.statN}>
                       {s.value}
                       <span>{s.suffix}</span>
@@ -48,6 +45,8 @@ export default function Hero() {
           </Reveal>
           <Reveal delay={2}>
             <div className={styles.visual}>
+              <div className={styles.paper2}></div>
+              <div className={styles.paper}></div>
               <div className={styles.frame}>
                 <img
                   src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=85&fit=crop&crop=faces"
