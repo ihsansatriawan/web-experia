@@ -1,0 +1,119 @@
+:root {
+  --blue: #2F80ED;
+  --blue-deep: #1F6FD1;
+  --blue-light: #EBF3FE;
+  --blue-mid: #BFDBFE;
+  --orange: #F2994A;
+  --yellow: #F2C94C;
+  --white: #FFFFFF;
+  --grey-light: #F5F7FA;
+  --grey-text: #6B7280;
+  --text-dark: #111827;
+  --text-mid: #374151;
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 32px;
+  --r-xl: 48px;
+  --sh-sm: 0 2px 12px rgba(47, 128, 237, .10);
+  --sh-md: 0 8px 32px rgba(47, 128, 237, .15);
+  --sh-lg: 0 16px 48px rgba(47, 128, 237, .20);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; }
+h3 { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 600; }
+
+p {
+  line-height: 1.75;
+  color: var(--text-mid);
+}
+
+section {
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Global scroll-reveal classes — applied as string classNames by <Reveal> */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.vis {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.d1 { transition-delay: .08s; }
+.d2 { transition-delay: .16s; }
+.d3 { transition-delay: .24s; }
+.d4 { transition-delay: .32s; }
+
+/* Global responsive adjustments (section-level padding, h1/h2 size).
+   Section-specific responsive rules live in each section's module. */
+@media (max-width: 900px) {
+  section {
+    padding: 72px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+  section {
+    padding: 56px 0;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+}
