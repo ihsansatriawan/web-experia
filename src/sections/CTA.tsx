@@ -36,7 +36,7 @@ export default function CTA() {
       <div className="container">
         <div className={styles.in}>
           <Reveal>
-            <SectionLabel color="var(--yellow)">Siap Berkolaborasi?</SectionLabel>
+            <SectionLabel color="var(--primary-soft)">Siap Berkolaborasi?</SectionLabel>
           </Reveal>
           <Reveal>
             <h2>
@@ -53,7 +53,7 @@ export default function CTA() {
               <Button variant="primary" href="mailto:hello@nalaria.id">
                 Hubungi Tim Kami
               </Button>
-              <Button variant="white" href="#programs">
+              <Button variant="outline-orange" href="#programs">
                 Unduh Brosur Program
               </Button>
             </div>
