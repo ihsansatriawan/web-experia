@@ -6,6 +6,7 @@ import Problem from './sections/Problem';
 import Solution from './sections/Solution';
 import Programs from './sections/Programs';
 import How from './sections/How';
+import Benefits from './sections/Benefits';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Solution />
         <Programs />
         <How />
+        <Benefits />
       </main>
     </>
   );
