@@ -7,6 +7,7 @@ import Solution from './sections/Solution';
 import Programs from './sections/Programs';
 import How from './sections/How';
 import Benefits from './sections/Benefits';
+import Gallery from './sections/Gallery';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Programs />
         <How />
         <Benefits />
+        <Gallery />
       </main>
     </>
   );
