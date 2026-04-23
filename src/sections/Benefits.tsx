@@ -10,7 +10,7 @@ export default function Benefits() {
         <div className={styles.grid}>
           <div>
             <Reveal>
-              <SectionLabel>Untuk Sekolah & Orang Tua</SectionLabel>
+              <SectionLabel>Untuk Sekolah &amp; Orang Tua</SectionLabel>
             </Reveal>
             <Reveal>
               <h2>
@@ -18,7 +18,7 @@ export default function Benefits() {
               </h2>
             </Reveal>
             <Reveal>
-              <p>
+              <p className={styles.intro}>
                 Experia bukan sekadar tambahan kurikulum — ini adalah transformasi cara belajar yang memberi keunggulan nyata bagi sekolah dan anak didik.
               </p>
             </Reveal>
@@ -38,17 +38,18 @@ export default function Benefits() {
           </div>
           <Reveal delay={2}>
             <div className={styles.vis}>
-              <div className={`${styles.stat} ${styles.wide}`}>
+              <div className={`${styles.stat} ${styles.hero}`}>
+                <div className={styles.statLabelEyebrow}>Engagement Boost</div>
                 <div className={styles.statNum}>87%</div>
                 <div className={styles.statLabel}>
-                  Peningkatan keterlibatan siswa · Student engagement increase
+                  Peningkatan keterlibatan siswa setelah implementasi Experia
                 </div>
               </div>
-              <div className={styles.stat}>
+              <div className={`${styles.stat} ${styles.secondary}`}>
                 <div className={styles.statNum}>500+</div>
                 <div className={styles.statLabel}>Sekolah mitra aktif</div>
               </div>
-              <div className={styles.stat}>
+              <div className={`${styles.stat} ${styles.secondary}`}>
                 <div className={styles.statNum}>4.9★</div>
                 <div className={styles.statLabel}>Rating orang tua</div>
               </div>
