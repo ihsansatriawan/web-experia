@@ -8,6 +8,7 @@ import Programs from './sections/Programs';
 import How from './sections/How';
 import Benefits from './sections/Benefits';
 import Gallery from './sections/Gallery';
+import CTA from './sections/CTA';
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <How />
         <Benefits />
         <Gallery />
+        <CTA />
       </main>
     </>
   );
