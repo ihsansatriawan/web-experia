@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './Button.module.css';
 
-type ButtonVariant = 'primary' | 'ghost' | 'white';
+type ButtonVariant = 'primary' | 'ghost' | 'white' | 'outline-orange';
 
 interface ButtonProps {
   variant: ButtonVariant;
