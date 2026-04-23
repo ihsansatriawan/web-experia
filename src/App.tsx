@@ -1,3 +1,10 @@
+import Nav from './sections/Nav';
+
 export default function App() {
-  return null;
+  return (
+    <>
+      <Nav />
+      <main></main>
+    </>
+  );
 }
