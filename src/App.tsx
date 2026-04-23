@@ -1,6 +1,10 @@
 import Nav from './sections/Nav';
 import Hero from './sections/Hero';
 import Nalaria from './sections/Nalaria';
+import Experia from './sections/Experia';
+import Problem from './sections/Problem';
+import Solution from './sections/Solution';
+import Programs from './sections/Programs';
 
 export default function App() {
   return (
@@ -9,6 +13,10 @@ export default function App() {
       <main>
         <Hero />
         <Nalaria />
+        <Experia />
+        <Problem />
+        <Solution />
+        <Programs />
       </main>
     </>
   );
