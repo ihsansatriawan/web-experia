@@ -37,10 +37,10 @@
   transition: transform .22s var(--ease-clay), box-shadow .22s var(--ease-clay);
 }
 
-.card:nth-child(1) { --tint: var(--yellow-soft); }
-.card:nth-child(2) { --tint: var(--primary-soft); }
-.card:nth-child(3) { --tint: var(--lilac-soft); }
-.card:nth-child(4) { --tint: var(--mint-soft); }
+.pillars > *:nth-child(1) .card { --tint: var(--yellow-soft); }
+.pillars > *:nth-child(2) .card { --tint: var(--primary-soft); }
+.pillars > *:nth-child(3) .card { --tint: var(--lilac-soft); }
+.pillars > *:nth-child(4) .card { --tint: var(--mint-soft); }
 
 .card:hover {
   transform: translateY(-4px);

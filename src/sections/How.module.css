@@ -54,18 +54,19 @@
   transform: translateY(-4px) rotate(-3deg);
 }
 
-/* Per-step tints — cycle through clay colors */
-.step:nth-child(1) .bubble {
+/* Per-step tints — cycle through clay colors
+   Targeting the Reveal wrapper's position, since each step is wrapped. */
+.grid > *:nth-child(1) .bubble {
   background: var(--accent-soft);
   box-shadow: var(--sh-clay-blue);
 }
 
-.step:nth-child(2) .bubble {
+.grid > *:nth-child(2) .bubble {
   background: var(--primary-soft);
   box-shadow: var(--sh-clay);
 }
 
-.step:nth-child(3) .bubble {
+.grid > *:nth-child(3) .bubble {
   background: var(--mint-soft);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .7),
