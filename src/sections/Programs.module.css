@@ -1,0 +1,142 @@
+.programs {
+  background: var(--grey-light);
+}
+
+.head {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 52px;
+}
+
+.headIntro {
+  margin-top: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: white;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+  transition: transform .25s, box-shadow .25s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--sh-lg);
+}
+
+.cardHead {
+  padding: 28px 24px 20px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-family: 'Poppins', sans-serif;
+  font-size: .7rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 5px;
+}
+
+.age {
+  font-size: .78rem;
+  color: var(--grey-text);
+}
+
+.thumb {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.card:hover .thumb img {
+  transform: scale(1.07);
+}
+
+.feats {
+  padding: 18px 24px 24px;
+}
+
+.feat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  color: var(--text-mid);
+  padding: 3px 0;
+}
+
+.feat::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+
+.tk .badge {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.tk .cardHead {
+  border-bottom: 3px solid var(--yellow);
+}
+
+.sd1 .badge {
+  background: #DBEAFE;
+  color: var(--blue-deep);
+}
+
+.sd1 .cardHead {
+  border-bottom: 3px solid var(--blue);
+}
+
+.sd4 .badge {
+  background: #FFEDD5;
+  color: #9A3412;
+}
+
+.sd4 .cardHead {
+  border-bottom: 3px solid var(--orange);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .grid > *:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .grid > *:last-child {
+    grid-column: auto;
+  }
+}
