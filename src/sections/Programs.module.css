@@ -1,88 +1,108 @@
 .programs {
-  background: var(--grey-light);
+  background: var(--bg);
 }
 
 .head {
-  text-align: center;
-  max-width: 580px;
-  margin: 0 auto 52px;
+  text-align: left;
+  max-width: 720px;
+  margin: 0 0 60px;
 }
 
 .headIntro {
-  margin-top: 14px;
+  margin-top: 16px;
+  font-size: 1.05rem;
+  max-width: 58ch;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
 .card {
-  background: white;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: var(--sh-sm);
-  transition: transform .25s, box-shadow .25s;
+  box-shadow: var(--sh-edit);
+  transition: transform .25s cubic-bezier(.2, .7, .3, 1),
+              box-shadow .25s cubic-bezier(.2, .7, .3, 1);
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
 }
 
 .card:hover {
   transform: translateY(-10px);
-  box-shadow: var(--sh-lg);
+  box-shadow: var(--sh-hover);
 }
 
 .cardHead {
-  padding: 28px 24px 20px;
+  padding: 28px 26px 24px;
+  border-bottom: 3px solid transparent;
 }
 
 .badge {
   display: inline-block;
-  padding: 4px 14px;
-  border-radius: 100px;
-  font-family: 'Poppins', sans-serif;
-  font-size: .7rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: .72rem;
   font-weight: 600;
-  margin-bottom: 14px;
+  letter-spacing: .02em;
+  margin-bottom: 16px;
 }
 
 .card h3 {
-  font-size: 1.15rem;
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 144;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
   margin-bottom: 5px;
+  letter-spacing: -0.02em;
 }
 
 .age {
-  font-size: .78rem;
-  color: var(--grey-text);
+  font-size: .8rem;
+  color: var(--muted);
 }
 
 .thumb {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
+  border-radius: 0;
+  margin: 0 16px;
+  border-radius: var(--r-md);
 }
 
 .thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .35s;
+  transition: transform .4s cubic-bezier(.2, .7, .3, 1);
+  border-radius: var(--r-md);
 }
 
 .card:hover .thumb img {
-  transform: scale(1.07);
+  transform: scale(1.06);
 }
 
 .feats {
-  padding: 18px 24px 24px;
+  padding: 22px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .feat {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: .8rem;
-  color: var(--text-mid);
-  padding: 3px 0;
+  gap: 10px;
+  font-size: .84rem;
+  color: var(--ink-2);
+  padding: 2px 0;
 }
 
 .feat::before {
@@ -90,26 +110,27 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--primary);
   flex-shrink: 0;
 }
 
+/* Variant colorways */
 .tk .badge {
-  background: #FEF3C7;
-  color: #92400E;
+  background: var(--clay);
+  color: var(--ink);
 }
 
 .tk .cardHead {
-  border-bottom: 3px solid var(--yellow);
+  border-bottom-color: var(--primary);
 }
 
 .sd1 .badge {
-  background: #DBEAFE;
-  color: var(--blue-deep);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
 }
 
 .sd1 .cardHead {
-  border-bottom: 3px solid var(--blue);
+  border-bottom-color: var(--accent);
 }
 
 .sd4 .badge {
@@ -118,10 +139,13 @@
 }
 
 .sd4 .cardHead {
-  border-bottom: 3px solid var(--orange);
+  border-bottom-color: var(--primary-deep);
 }
 
 @media (max-width: 900px) {
+  .head {
+    margin-bottom: 48px;
+  }
   .grid {
     grid-template-columns: 1fr 1fr;
     gap: 18px;
@@ -138,5 +162,8 @@
   }
   .grid > *:last-child {
     grid-column: auto;
+  }
+  .card h3 {
+    font-size: 1.25rem;
   }
 }
